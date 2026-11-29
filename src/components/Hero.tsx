@@ -4,7 +4,6 @@ import { lazy, Suspense } from 'react';
 import { OATHANREX_CONTACT } from '../data/portfolioData';
 import type { GitHubProfile, PortfolioStats } from '../types/portfolio';
 import { BrandLogo } from '../ui/BrandLogo';
-import { HeroProblemLine } from './HeroProblemLine';
 
 const HeroParticleCanvas = lazy(() =>
   import('./HeroParticleCanvas').then((m) => ({ default: m.HeroParticleCanvas }))
@@ -123,8 +122,6 @@ export function Hero({
             Building fast, privacy-first web utilities, AI and OCR pipelines, and developer tools
             like PerspectiveFix and GitGet that run locally with zero uploads.
           </p>
-
-          <HeroProblemLine />
 
           {/* Primary & Secondary Actions */}
           <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">

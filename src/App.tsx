@@ -15,9 +15,6 @@ const SelectedWork = lazy(() =>
 const ProjectsExplorer = lazy(() =>
   import('./components/ProjectsExplorer').then((m) => ({ default: m.ProjectsExplorer }))
 );
-const ServicesSection = lazy(() =>
-  import('./components/ServicesSection').then((m) => ({ default: m.ServicesSection }))
-);
 const CapabilitiesSection = lazy(() =>
   import('./components/CapabilitiesSection').then((m) => ({ default: m.CapabilitiesSection }))
 );
@@ -209,12 +206,6 @@ export default function App() {
               languages={languages}
               onOpenReadme={(repo) => setActiveModal({ type: 'readme', repo })}
             />
-          </Suspense>
-
-          <Suspense
-            fallback={<SectionReserve id="services" className="section-shell min-h-[900px]" />}
-          >
-            <ServicesSection onOpenProjectBrief={() => setActiveModal({ type: 'brief' })} />
           </Suspense>
 
           <Suspense

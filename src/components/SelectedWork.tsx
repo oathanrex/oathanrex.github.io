@@ -2,7 +2,6 @@ import { ArrowUpRight, GitFork, Star, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useMemo, useState } from 'react';
 import { CASE_STUDIES } from '../data/portfolioData';
-import { SelectedWorkServicesCta } from './SelectedWorkServicesCta';
 import type { CaseStudy, GitHubRepo } from '../types/portfolio';
 import { buildFlagshipShowcase } from '../utils/githubLogic';
 
@@ -164,8 +163,6 @@ export function SelectedWork({ repos }: SelectedWorkProps) {
             );
           })}
         </div>
-
-        <SelectedWorkServicesCta />
       </div>
 
       {/* Case Study Deep-Dive Modal */}
