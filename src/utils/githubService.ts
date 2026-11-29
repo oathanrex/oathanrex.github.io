@@ -1,7 +1,7 @@
 import { FALLBACK_PROFILE, FALLBACK_REPOS } from '../data/portfolioData';
 import type { GitHubProfile, GitHubRepo } from '../types/portfolio';
 
-const CACHE_KEY = 'oathanrex-github-portfolio-v1';
+const CACHE_KEY = 'oathanrex-github-portfolio-v2';
 const CACHE_TTL_MS = 1000 * 60 * 30;
 const USERNAME = 'oathanrex';
 

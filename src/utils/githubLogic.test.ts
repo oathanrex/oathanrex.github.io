@@ -16,6 +16,7 @@ import {
   selectTopStarredRepos,
   sortRepos,
 } from './githubLogic.ts';
+import { loadGitHubPortfolio } from './githubService.ts';
 import { formatVitalValue, rateVital } from './webVitals.ts';
 
 test('isToolRepo detects tool keyword in description or topics', () => {
@@ -106,6 +107,68 @@ test('buildFlagshipShowcase blends live star ranking with curated metadata', () 
   assert.equal(items[0].rank, 1);
   assert.equal(items[0].study.repoName, 'perspective-fix');
   assert.equal(items[0].hasLiveApp, true);
+});
+
+test('loadGitHubPortfolio ignores cached portfolio from the previous cache version', async () => {
+  const originalFetch = globalThis.fetch;
+  const originalLocalStorage = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+  const storage = new Map<string, string>([
+    [
+      'oathanrex-github-portfolio-v1',
+      JSON.stringify({
+        timestamp: Date.now(),
+        profile: { login: 'oathanrex' },
+        repos: [{ name: 'perspective-fix', stargazers_count: 112 }],
+      }),
+    ],
+  ]);
+  let fetchCount = 0;
+
+  Object.defineProperty(globalThis, 'localStorage', {
+    configurable: true,
+    value: {
+      getItem: (key: string) => storage.get(key) ?? null,
+      setItem: (key: string, value: string) => storage.set(key, value),
+    },
+  });
+  globalThis.fetch = async (input: RequestInfo | URL) => {
+    fetchCount += 1;
+    const body = String(input).includes('/repos?')
+      ? [
+          {
+            id: 1,
+            name: 'perspective-fix',
+            full_name: 'oathanrex/perspective-fix',
+            description: null,
+            html_url: 'https://github.com/oathanrex/perspective-fix',
+            clone_url: 'https://github.com/oathanrex/perspective-fix.git',
+            language: 'TypeScript',
+            stargazers_count: 11,
+            forks_count: 2,
+            has_pages: true,
+            fork: false,
+            archived: false,
+            updated_at: '2026-11-29T00:00:00Z',
+            created_at: '2025-10-01T10:00:00Z',
+            owner: { login: 'oathanrex' },
+          },
+        ]
+      : { login: 'oathanrex' };
+    return new Response(JSON.stringify(body), { status: 200 });
+  };
+
+  try {
+    const { repos } = await loadGitHubPortfolio();
+    assert.equal(fetchCount, 2);
+    assert.equal(repos[0].stargazers_count, 11);
+  } finally {
+    globalThis.fetch = originalFetch;
+    if (originalLocalStorage) {
+      Object.defineProperty(globalThis, 'localStorage', originalLocalStorage);
+    } else {
+      Reflect.deleteProperty(globalThis, 'localStorage');
+    }
+  }
 });
 
 test('computeLanguageDistribution aggregates percentages and sorts descending', () => {
