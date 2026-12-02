@@ -98,12 +98,19 @@ export function ColorLab() {
       {/* Top Controller */}
       <div className="flex flex-wrap items-center gap-4 rounded-xl border border-[var(--brand-border)] bg-[var(--brand-card-bg)] p-4">
         <div className="relative flex items-center gap-3">
-          <input
-            type="color"
-            value={hex}
-            onChange={(e) => setHex(e.target.value)}
-            className="h-10 w-10 cursor-pointer rounded-lg border-0 bg-transparent p-0"
-          />
+          <label
+            className="relative inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border-2 border-white shadow-[0_0_0_1px_rgba(15,23,42,0.22),0_3px_10px_rgba(0,0,0,0.25)] transition-transform duration-150 hover:scale-105 focus-within:ring-2 focus-within:ring-[var(--brand-accent)]"
+            style={{ backgroundColor: hex }}
+            title={hex}
+          >
+            <input
+              type="color"
+              value={hex}
+              onChange={(e) => setHex(e.target.value)}
+              aria-label="Pick base color"
+              className="absolute inset-0 h-full w-full cursor-pointer rounded-full opacity-0"
+            />
+          </label>
           <div>
             <label className="text-[10px] font-bold uppercase tracking-wider text-[var(--brand-muted)]">
               Base Color

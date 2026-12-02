@@ -19,9 +19,9 @@ export function CapabilitiesSection() {
         'Published as zero-install static bundles with lean JavaScript payloads and sub-second first paint.',
     },
     {
-      title: 'Open-Source Maintainability',
+      title: 'Independent Software Studio',
       detail:
-        'Typed TypeScript and Python modules designed for quick inspection, forkability, and long-term reliability.',
+        'Typed TypeScript, Canvas, and WebAssembly products engineered for privacy and long-term reliability.',
     },
   ];
 
@@ -34,8 +34,8 @@ export function CapabilitiesSection() {
             <p className="eyebrow-label">Engineering Standards</p>
             <h2 className="section-heading">Built for privacy, clarity, and speed</h2>
             <p className="mt-3 text-sm leading-relaxed text-[var(--brand-muted)] sm:text-base">
-              Every project by Oathan Rex prioritizes zero-latency browser APIs, clean accessibility,
-              and dependable open-source engineering.
+              Every product by Oathan Rex prioritizes zero-latency browser APIs, clean accessibility,
+              and dependable client-side engineering.
             </p>
 
             <div className="mt-7 divide-y divide-[var(--brand-border)] border-t border-b border-[var(--brand-border)]">

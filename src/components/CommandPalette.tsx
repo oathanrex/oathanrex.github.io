@@ -142,9 +142,8 @@ export function CommandPalette({
           </div>
           <div className="grid grid-cols-2 gap-1">
             {[
-              { label: 'Top Starred Work', href: '#work' },
-              { label: 'GitHub Explorer', href: '#projects' },
-              { label: 'DevTools Suite', href: '#tools' },
+              { label: 'Featured Products', href: '#work' },
+              { label: 'Product Catalog', href: '#projects' },
               { label: 'Capabilities', href: '#capabilities' },
               { label: 'Contact', href: '#contact' },
             ].map((item) => (
@@ -161,7 +160,7 @@ export function CommandPalette({
           </div>
 
           <div className="mt-3 px-2 py-1.5 text-xs font-semibold text-[var(--brand-muted)]">
-            Repositories (Top Starred First · Inspect README)
+            Products (Launch Overview)
           </div>
           <div className="space-y-1">
             {matchingRepos.map((repo) => (

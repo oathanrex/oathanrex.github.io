@@ -1,9 +1,6 @@
 import {
   BookOpen,
-  Check,
-  Copy,
   ExternalLink,
-  GitFork,
   LayoutGrid,
   List,
   Search,
@@ -48,7 +45,6 @@ export function ProjectsExplorer({
   const [sortBy, setSortBy] = useState<RepoSortOption>('stars');
   const [viewMode, setViewMode] = useState<ViewMode>('grid');
   const [page, setPage] = useState(1);
-  const [copiedId, setCopiedId] = useState<number | null>(null);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
@@ -91,7 +87,6 @@ export function ProjectsExplorer({
     let starredCount = 0;
     let toolCount = 0;
     let demoCount = 0;
-    let forkCount = 0;
 
     for (const repo of repos) {
       if (repo.language) {
@@ -100,7 +95,6 @@ export function ProjectsExplorer({
       if (repo.stargazers_count > 0) starredCount += 1;
       if (isToolRepo(repo)) toolCount += 1;
       if (repo.has_pages) demoCount += 1;
-      if (repo.fork) forkCount += 1;
     }
 
     const topLangs = Object.entries(langCounts)
@@ -121,8 +115,7 @@ export function ProjectsExplorer({
     if (starredCount > 0) tabs.push({ id: 'starred', label: 'Starred', count: starredCount });
     tabs.push(...topLangs);
     if (toolCount > 0) tabs.push({ id: 'tool', label: 'Tools', count: toolCount });
-    if (demoCount > 0) tabs.push({ id: 'pages', label: 'Live Demos', count: demoCount });
-    if (forkCount > 0) tabs.push({ id: 'forked', label: 'Forked', count: forkCount });
+    if (demoCount > 0) tabs.push({ id: 'pages', label: 'Live Apps', count: demoCount });
 
     return tabs;
   }, [repos, flagshipNames.length]);
@@ -146,16 +139,6 @@ export function ProjectsExplorer({
     [filteredRepos, page]
   );
 
-  const handleCopyClone = (repo: GitHubRepo) => {
-    navigator.clipboard
-      .writeText(repo.clone_url)
-      .then(() => {
-        setCopiedId(repo.id);
-        setTimeout(() => setCopiedId(null), 1800);
-      })
-      .catch(() => {});
-  };
-
   const resetFilters = () => {
     setSearchQuery('');
     setCategoryFilter('all');
@@ -170,7 +153,6 @@ export function ProjectsExplorer({
     const metaParts: string[] = [];
     if (repo.language) metaParts.push(repo.language);
     if (isToolRepo(repo)) metaParts.push('Tool');
-    if (repo.fork) metaParts.push('Fork');
     if (repo.archived) metaParts.push('Archived');
 
     return (
@@ -187,14 +169,24 @@ export function ProjectsExplorer({
         <div className="min-w-0 flex-1">
           <div className="flex items-center justify-between gap-2">
             <h3 className="truncate font-display text-base font-semibold text-[var(--brand-fg)]">
-              <a
-                href={repo.html_url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="focus-ring underline-offset-4 hover:text-[var(--brand-accent-ink)] hover:underline"
-              >
-                {repo.name}
-              </a>
+              {repo.has_pages ? (
+                <a
+                  href={demoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="focus-ring underline-offset-4 hover:text-[var(--brand-accent-ink)] hover:underline"
+                >
+                  {repo.name}
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => onOpenReadme(repo)}
+                  className="focus-ring truncate text-left underline-offset-4 hover:text-[var(--brand-accent-ink)] hover:underline"
+                >
+                  {repo.name}
+                </button>
+              )}
             </h3>
 
             {isStarred && (
@@ -206,7 +198,7 @@ export function ProjectsExplorer({
           </div>
 
           <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-[var(--brand-muted)]">
-            {repo.description || 'Repository documentation and source code.'}
+            {repo.description || 'Interactive browser tool & product showcase.'}
           </p>
 
           <div className="mt-3 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[var(--brand-muted)]">
@@ -235,11 +227,6 @@ export function ProjectsExplorer({
                 </span>
               </>
             )}
-            {(repo.language || metaParts.length > 0 || !isStarred) && <span aria-hidden="true">·</span>}
-            <span className="inline-flex items-center gap-1 font-mono tabular-nums">
-              <GitFork className="h-3.5 w-3.5" aria-hidden="true" />
-              {repo.forks_count.toLocaleString()}
-            </span>
           </div>
         </div>
 
@@ -250,16 +237,6 @@ export function ProjectsExplorer({
               : 'border-t border-[var(--brand-border-subtle)] pt-3'
           }`}
         >
-          <a
-            href={repo.html_url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-secondary min-h-[36px] gap-1.5 px-3 py-1.5 text-xs font-medium"
-          >
-            Code
-            <ExternalLink className="h-3 w-3" aria-hidden="true" />
-          </a>
-
           {repo.has_pages && (
             <a
               href={demoUrl}
@@ -267,7 +244,7 @@ export function ProjectsExplorer({
               rel="noopener noreferrer"
               className="btn-primary min-h-[36px] gap-1.5 px-3 py-1.5 text-xs"
             >
-              Demo
+              Launch App
               <ExternalLink className="h-3 w-3" aria-hidden="true" />
             </a>
           )}
@@ -275,27 +252,11 @@ export function ProjectsExplorer({
           <button
             type="button"
             onClick={() => onOpenReadme(repo)}
-            aria-label={`Read README for ${repo.name}`}
+            aria-label={`View product overview for ${repo.name}`}
             className="btn-secondary min-h-[36px] gap-1.5 px-3 py-1.5 text-xs font-medium"
           >
             <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
-            README
-          </button>
-
-          <button
-            type="button"
-            onClick={() => handleCopyClone(repo)}
-            aria-label={`Copy clone URL for ${repo.name}`}
-            className="btn-secondary min-h-[36px] gap-1.5 px-2.5 py-1.5 text-xs font-medium text-[var(--brand-muted)] hover:text-[var(--brand-fg)]"
-          >
-            {copiedId === repo.id ? (
-              <>
-                <Check className="h-3.5 w-3.5 text-[var(--brand-accent-ink)]" aria-hidden="true" />
-                Copied
-              </>
-            ) : (
-              <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-            )}
+            Overview
           </button>
         </div>
       </article>
@@ -307,9 +268,9 @@ export function ProjectsExplorer({
       <div className="layout-container">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <p className="eyebrow-label">Repository Explorer</p>
+            <p className="eyebrow-label">Product Suite</p>
             <h2 className="section-heading">
-              Search and filter all {stats.totalRepos} repositories
+              Search and explore all {stats.totalRepos} products
             </h2>
           </div>
           <div className="max-w-md space-y-2 text-sm leading-relaxed text-[var(--brand-muted)]">
@@ -342,7 +303,7 @@ export function ProjectsExplorer({
                 Primary Languages
               </h3>
               <span className="font-mono text-xs tabular-nums text-[var(--brand-muted)]">
-                {repos.length} repositories indexed · {stats.totalForks} forks
+                {repos.length} products indexed
               </span>
             </div>
 
@@ -414,7 +375,6 @@ export function ProjectsExplorer({
               >
                 <option value="stars">Most Stars</option>
                 <option value="updated">Recently Updated</option>
-                <option value="forks">Most Forks</option>
                 <option value="name">Name (A-Z)</option>
                 <option value="created">Recently Created</option>
               </select>

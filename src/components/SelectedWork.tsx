@@ -1,4 +1,4 @@
-import { ArrowUpRight, GitFork, Star, X } from 'lucide-react';
+import { ArrowUpRight, Star, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useMemo, useState } from 'react';
 import { CASE_STUDIES } from '../data/portfolioData';
@@ -33,18 +33,18 @@ export function SelectedWork({ repos }: SelectedWorkProps) {
       <div className="layout-container">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <p className="eyebrow-label">Top Starred Flagships</p>
-            <h2 className="section-heading">Highest-rated software by stars</h2>
+            <p className="eyebrow-label">Flagship Web Software</p>
+            <h2 className="section-heading">Featured Browser Products</h2>
           </div>
           <p className="max-w-md text-sm leading-relaxed text-[var(--brand-muted)]">
-            Ranked automatically from live GitHub stars. Launch any live web app directly or inspect
-            its engineering architecture.
+            Privacy-first applications running locally in your browser. Launch any live product
+            directly or inspect its feature overview.
           </p>
         </div>
 
         {/* Dense 2x2 Editorial Product Grid */}
         <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2">
-          {showcaseItems.map(({ study, stars, forks, rank, hasLiveApp }) => {
+          {showcaseItems.map(({ study, stars, rank, hasLiveApp }) => {
             const displayHost = study.liveUrl.replace(/^https?:\/\//, '').replace(/\/$/, '');
             return (
               <motion.article
@@ -86,10 +86,6 @@ export function SelectedWork({ repos }: SelectedWorkProps) {
                         <Star className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
                         {stars}
                       </span>
-                      <span className="inline-flex items-center gap-1 text-[var(--brand-muted)]">
-                        <GitFork className="h-3.5 w-3.5" aria-hidden="true" />
-                        {forks}
-                      </span>
                     </div>
                   </div>
 
@@ -117,37 +113,24 @@ export function SelectedWork({ repos }: SelectedWorkProps) {
                 <div className="relative z-10 mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--brand-border-subtle)] pt-4">
                   <div className="flex items-center gap-2">
                     {hasLiveApp ? (
-                      <>
-                        <a
-                          href={study.liveUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="btn-primary min-h-[38px] gap-1.5 px-3.5 py-1.5 text-xs"
-                        >
-                          Launch Live App
-                          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                        </a>
-                        {!study.hideSource && study.repoUrl && (
-                          <a
-                            href={study.repoUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="btn-secondary min-h-[38px] gap-1.5 px-3.5 py-1.5 text-xs"
-                          >
-                            Source
-                          </a>
-                        )}
-                      </>
-                    ) : (
                       <a
-                        href={study.repoUrl}
+                        href={study.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="btn-primary min-h-[38px] gap-1.5 px-3.5 py-1.5 text-xs"
                       >
-                        Explore Repository
+                        Launch Live App
                         <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                       </a>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => setActiveStudy(study)}
+                        className="btn-primary min-h-[38px] gap-1.5 px-3.5 py-1.5 text-xs"
+                      >
+                        Product Overview
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </button>
                     )}
                   </div>
 
@@ -247,17 +230,6 @@ export function SelectedWork({ repos }: SelectedWorkProps) {
                         className="btn-primary min-h-[40px] gap-1.5 px-4 py-2 text-xs"
                       >
                         Launch Live App
-                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                      </a>
-                    )}
-                    {!activeStudy.hideSource && activeStudy.repoUrl && (
-                      <a
-                        href={activeStudy.repoUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn-secondary min-h-[40px] gap-1.5 px-4 py-2 text-xs"
-                      >
-                        View Source on GitHub
                         <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                       </a>
                     )}

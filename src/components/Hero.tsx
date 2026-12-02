@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUpRight, ExternalLink } from 'lucide-react';
+import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { motion } from 'motion/react';
 import { lazy, Suspense } from 'react';
 import { OATHANREX_CONTACT } from '../data/portfolioData';
@@ -25,8 +25,8 @@ export function Hero({
   const proofMetrics = [
     {
       value: `${stats.totalRepos}`,
-      label: 'Public Repositories',
-      detail: 'Open-source on GitHub',
+      label: 'Software Products',
+      detail: 'Designed by Oathan Rex',
     },
     {
       value: `${stats.totalDemos}`,
@@ -94,13 +94,10 @@ export function Hero({
                   </span>
                 </div>
                 <a
-                  href={OATHANREX_CONTACT.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="#projects"
                   className="focus-ring inline-flex items-center gap-1 font-mono text-xs text-[var(--brand-accent-ink)] underline-offset-4 transition-colors hover:underline"
                 >
-                  github.com/{profile.login || 'oathanrex'}
-                  <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                  @oathanrex · Browser Software Studio
                 </a>
               </div>
             </div>

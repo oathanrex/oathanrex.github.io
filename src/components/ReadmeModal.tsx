@@ -2,7 +2,7 @@ import { ExternalLink, X } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { OATHANREX_CONTACT } from '../data/portfolioData';
 import type { GitHubRepo } from '../types/portfolio';
-import { parseSimpleMarkdown } from '../utils/githubLogic';
+import { getRepoDemoUrl, parseSimpleMarkdown } from '../utils/githubLogic';
 import { loadRepoReadme } from '../utils/githubService';
 
 interface ReadmeModalProps {
@@ -39,7 +39,17 @@ export function ReadmeModal({ repo, onClose }: ReadmeModalProps) {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [onClose]);
 
-  const blocks = useMemo(() => parseSimpleMarkdown(content), [content]);
+  const blocks = useMemo(() => {
+    // Strip source-cloning / shell installation blocks so showcase stays product-focused
+    return parseSimpleMarkdown(content).filter((b) => {
+      if (b.type === 'code' && /\b(git clone|npm i|npm install|yarn |bun |pip install)\b/i.test(b.content)) {
+        return false;
+      }
+      return true;
+    });
+  }, [content]);
+
+  const demoUrl = getRepoDemoUrl(repo, OATHANREX_CONTACT.handle.replace('@', ''));
 
   return (
     <div
@@ -55,7 +65,7 @@ export function ReadmeModal({ repo, onClose }: ReadmeModalProps) {
       >
         <div className="flex items-center justify-between border-b border-[var(--brand-border)] px-6 py-4">
           <div className="min-w-0">
-            <p className="font-mono text-xs text-[var(--brand-muted)]">README.md</p>
+            <p className="font-mono text-xs text-[var(--brand-muted)]">Product Overview</p>
             <h3
               id="readme-modal-title"
               className="truncate font-display text-lg font-bold text-[var(--brand-fg)]"
@@ -65,19 +75,21 @@ export function ReadmeModal({ repo, onClose }: ReadmeModalProps) {
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
-            <a
-              href={repo.html_url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-secondary min-h-[36px] gap-1.5 px-3 py-1.5 text-xs font-medium"
-            >
-              GitHub
-              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-            </a>
+            {repo.has_pages && (
+              <a
+                href={demoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary min-h-[36px] gap-1.5 px-3 py-1.5 text-xs font-medium"
+              >
+                Launch App
+                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            )}
             <button
               type="button"
               onClick={onClose}
-              aria-label="Close README dialog"
+              aria-label="Close product overview"
               className="btn-icon h-9 w-9 text-[var(--brand-muted)] hover:text-[var(--brand-fg)]"
             >
               <X className="h-4 w-4" />
@@ -87,11 +99,17 @@ export function ReadmeModal({ repo, onClose }: ReadmeModalProps) {
 
         <div className="overflow-y-auto px-6 py-5 text-sm leading-relaxed text-[var(--brand-muted)]">
           {loading ? (
-            <p className="text-[var(--brand-muted)]">Loading repository documentation...</p>
+            <p className="text-[var(--brand-muted)]">Loading product overview...</p>
           ) : blocks.length === 0 ? (
-            <p className="text-[var(--brand-muted)]">
-              No README documentation found for this repository.
-            </p>
+            <div className="space-y-3">
+              <p className="text-[var(--brand-fg)] font-medium">
+                {repo.description || `${repo.name} — Browser Software Product by Oathan Rex.`}
+              </p>
+              <p>
+                Built for local, privacy-first execution inside modern browsers. Unauthorized
+                copying, cloning, or redistribution of product assets is not permitted.
+              </p>
+            </div>
           ) : (
             <div className="space-y-4">
               {blocks.map((block, index) => {

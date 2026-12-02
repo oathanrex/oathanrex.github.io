@@ -27,8 +27,8 @@ export function ContactSection({ onOpenProjectBrief }: ContactSectionProps) {
             <p className="eyebrow-label">Contact</p>
             <h2 className="section-heading">Work with Oathan Rex</h2>
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-[var(--brand-muted)] sm:text-base">
-              Open to engineering collaborations, high-speed browser tool builds, and open-source
-              partnerships. Reach out directly by email or send a structured project note.
+              Open to engineering collaborations, high-speed browser tool builds, and commercial
+              software partnerships. Reach out directly by email or send a structured project note.
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -101,7 +101,7 @@ export function ContactSection({ onOpenProjectBrief }: ContactSectionProps) {
                     GitHub
                   </div>
                   <div className="mt-0.5 text-xs text-[var(--brand-muted)]">
-                    @oathanrex · Open-Source Software &amp; Tools
+                    @oathanrex · Product Catalog &amp; Releases
                   </div>
                 </div>
                 <ExternalLink className="h-4 w-4 text-[var(--brand-muted)] transition-colors group-hover:text-[var(--brand-fg)]" aria-hidden="true" />
@@ -134,7 +134,7 @@ export function ContactSection({ onOpenProjectBrief }: ContactSectionProps) {
                   <Coffee className="h-4 w-4 text-[var(--brand-amber)]" aria-hidden="true" />
                   <div>
                     <div className="text-sm font-semibold text-[var(--brand-fg)] group-hover:text-[var(--brand-accent-ink)]">
-                      Support Open Source
+                      Support Independent Tools
                     </div>
                     <div className="mt-0.5 text-xs text-[var(--brand-muted)]">
                       Buy Me a Coffee · @oathanrex
