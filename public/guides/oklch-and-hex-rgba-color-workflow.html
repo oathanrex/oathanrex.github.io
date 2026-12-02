@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Working With OKLCH, HEX, and RGBA in CSS Systems | Oathan Rex</title>
+  <meta name="description" content="Why sRGB hex gradients look muddy, how bidirectional HEX and RGBA opacity math works, and how OKLCH tokens stay even across hues." />
+  <meta name="author" content="Oathan Rex" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://oathanrex.github.io/guides/oklch-and-hex-rgba-color-workflow.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Working With OKLCH, HEX, and RGBA in CSS Systems" />
+  <meta property="og:description" content="Why sRGB hex gradients look muddy, how bidirectional HEX and RGBA opacity math works, and how OKLCH tokens stay even across hues." />
+  <meta property="og:url" content="https://oathanrex.github.io/guides/oklch-and-hex-rgba-color-workflow.html" />
+  <meta property="og:image" content="https://oathanrex.github.io/oathanrex-banner.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Working With OKLCH, HEX, and RGBA in CSS Systems",
+    "description": "Why sRGB hex gradients look muddy, how bidirectional HEX and RGBA opacity math works, and how OKLCH tokens stay even across hues.",
+    "url": "https://oathanrex.github.io/guides/oklch-and-hex-rgba-color-workflow.html",
+    "datePublished": "2026-12-02",
+    "dateModified": "2026-12-02",
+    "author": { "@type": "Person", "name": "Oathan Rex", "url": "https://oathanrex.github.io/" }
+  }
+  </script>
+
+  <style>
+    :root { --bg:#08090d; --surface:#11131b; --surface2:#171b26; --border:#252b3b; --fg:#f8fafc; --muted:#94a3b8; --accent:#10b981; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--fg); line-height:1.68; }
+    a { color:#34d399; text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .wrap { max-width:960px; margin:0 auto; padding:1.5rem 1rem 3.5rem; }
+    .topbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; padding-bottom:1rem; border-bottom:1px solid var(--border); }
+    .brand { font-weight:700; color:var(--fg); font-size:0.98rem; }
+    .nav { display:flex; flex-wrap:wrap; gap:0.85rem; font-size:0.88rem; }
+    h1 { margin:1.6rem 0 0.7rem; font-size:clamp(1.65rem,3.5vw,2.35rem); line-height:1.2; }
+    h2 { margin:2rem 0 0.75rem; font-size:1.3rem; color:var(--fg); }
+    .lead { color:var(--muted); max-width:68ch; margin:0 0 1.4rem; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:1rem; margin-top:1rem; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:1.1rem; display:flex; flex-direction:column; justify-content:space-between; gap:0.65rem; }
+    .card h3 { margin:0; font-size:1.02rem; }
+    .card p { margin:0; font-size:0.88rem; color:var(--muted); }
+    .meta { display:flex; flex-wrap:wrap; gap:0.75rem; font-size:0.82rem; font-family:ui-monospace,monospace; }
+    article p { max-width:70ch; color:#e2e8f0; margin:0 0 1rem; font-size:1.02rem; }
+    code { background:var(--surface2); border:1px solid var(--border); padding:0.1rem 0.35rem; border-radius:5px; font-size:0.9em; }
+    footer { margin-top:3rem; border-top:1px solid var(--border); padding-top:1.1rem; color:var(--muted); font-size:0.84rem; display:flex; flex-wrap:wrap; justify-content:space-between; gap:0.75rem; }
+  </style>
+
+</head>
+<body>
+  <div class="wrap">
+    <nav class="topbar" aria-label="Primary">
+      <a class="brand" href="https://oathanrex.github.io/">Oathan Rex</a>
+      <div class="nav">
+        <a href="https://oathanrex.github.io/">Home</a>
+        <a href="https://oathanrex.github.io/projects.html">All Tools Directory</a>
+        <a href="https://oathanrex.github.io/guides/">Guides</a>
+        <a href="https://github.com/oathanrex">GitHub</a>
+      </div>
+    </nav>
+    <article>
+      <h1>Working With OKLCH, HEX, and RGBA in CSS Systems</h1>
+      <p>Picking two bright hex colors and blending them in sRGB almost always produces a dull gray band right in the middle. I lean towards defining design tokens in OKLCH first, then dropping back to HEX and RGBA for quick transparency overrides.</p>
+      <h2>Why Hex Math Gets Muddied in UI Gradients</h2>
+      <p>Six-digit hex codes map channels between 0 and 255 in hardware sRGB space. That model fits monitors well. Human eyes track brightness quite differently, though. Moving straight from blue <code>#2563eb</code> to yellow <code>#facc15</code> drags lightness down across the midpoint. It looks washed out fast.</p>
+      <p>Alpha transparency adds another quirk. Eight-digit hex writes opacity as a trailing byte, yet <code>rgba(37, 99, 235, 0.85)</code> is much faster to tweak by hand when styling card borders. Zero guesswork there. In my opinion, keeping a two-way calculator bookmarked saves constant mental hex math. Use the <a href="https://oathanrex.github.io/hex2rgba/">HEX to RGBA Converter</a> whenever you need fast conversion between <code>#RGB</code>, <code>#RRGGBBAA</code>, CSS color names, and alpha-blended contrast checks. Look closely at the white and black contrast numbers before shipping translucent button borders. Those ratios expose unreadable overlays immediately.</p>
+      <h2>Building Even Token Ramps With OKLCH</h2>
+      <p>OKLCH separates lightness from chroma and hue using Oklab perceptual modeling. Hold chroma steady while stepping lightness from 95% down to 15%. Every status badge and border keeps matching visual weight across hues. Dialing clean scales is simple now. Copy Tailwind or CSS variables straight from <a href="https://oathanrex.github.io/chromatic-laboratory/">Chromatic Laboratory</a>, or use <a href="https://oathanrex.github.io/css-studio-pro/">CSS Studio Pro</a> for smooth ramps and live vision-deficiency filters. When legacy CSS files still hold named colors like <code>rebeccapurple</code>, <a href="https://oathanrex.github.io/css-named-colors-explorer/">CSS Named Colors Explorer</a> maps them fast.</p>
+      <h2>Pulling Real Tokens Out of Screenshots</h2>
+      <p>Clients rarely send clean color specs upfront. Most projects start from a messy product screenshot or reference logo PNG. Load that file locally inside <a href="https://oathanrex.github.io/pro-color-extractor/">Pro Color Extractor</a> so pixel sampling stays in your browser. Nothing gets uploaded. Click the logo accent with the pixel eyedropper next. Automated clustering averages away small highlights, so I&#x27;d say manual sampling pays off most there. Check body text legibility against a 4.5:1 ratio before locking CSS variables down.</p>
+    </article>
+    <footer>
+      <span>More guides: <a href="https://oathanrex.github.io/guides/">Developer Notes &amp; Guides</a></span>
+      <span><a href="https://oathanrex.github.io/projects.html">Browse all browser utilities</a></span>
+    </footer>
+  </div>
+</body>
+</html>

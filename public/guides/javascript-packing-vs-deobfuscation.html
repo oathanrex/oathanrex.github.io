@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JavaScript Packing vs Deobfuscation Explained | Oathan Rex</title>
+  <meta name="description" content="Understand Dean Edwards Base62 JS compression versus safe AST-based script unpacking and checksum-verified GitHub downloads." />
+  <meta name="author" content="Oathan Rex" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://oathanrex.github.io/guides/javascript-packing-vs-deobfuscation.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="JavaScript Packing vs Deobfuscation Explained" />
+  <meta property="og:description" content="Understand Dean Edwards Base62 JS compression versus safe AST-based script unpacking and checksum-verified GitHub downloads." />
+  <meta property="og:url" content="https://oathanrex.github.io/guides/javascript-packing-vs-deobfuscation.html" />
+  <meta property="og:image" content="https://oathanrex.github.io/oathanrex-banner.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "JavaScript Packing vs Deobfuscation Explained",
+    "description": "Understand Dean Edwards Base62 JS compression versus safe AST-based script unpacking and checksum-verified GitHub downloads.",
+    "url": "https://oathanrex.github.io/guides/javascript-packing-vs-deobfuscation.html",
+    "datePublished": "2026-12-02",
+    "dateModified": "2026-12-02",
+    "author": { "@type": "Person", "name": "Oathan Rex", "url": "https://oathanrex.github.io/" }
+  }
+  </script>
+
+  <style>
+    :root { --bg:#08090d; --surface:#11131b; --surface2:#171b26; --border:#252b3b; --fg:#f8fafc; --muted:#94a3b8; --accent:#10b981; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--fg); line-height:1.68; }
+    a { color:#34d399; text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .wrap { max-width:960px; margin:0 auto; padding:1.5rem 1rem 3.5rem; }
+    .topbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; padding-bottom:1rem; border-bottom:1px solid var(--border); }
+    .brand { font-weight:700; color:var(--fg); font-size:0.98rem; }
+    .nav { display:flex; flex-wrap:wrap; gap:0.85rem; font-size:0.88rem; }
+    h1 { margin:1.6rem 0 0.7rem; font-size:clamp(1.65rem,3.5vw,2.35rem); line-height:1.2; }
+    h2 { margin:2rem 0 0.75rem; font-size:1.3rem; color:var(--fg); }
+    .lead { color:var(--muted); max-width:68ch; margin:0 0 1.4rem; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:1rem; margin-top:1rem; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:1.1rem; display:flex; flex-direction:column; justify-content:space-between; gap:0.65rem; }
+    .card h3 { margin:0; font-size:1.02rem; }
+    .card p { margin:0; font-size:0.88rem; color:var(--muted); }
+    .meta { display:flex; flex-wrap:wrap; gap:0.75rem; font-size:0.82rem; font-family:ui-monospace,monospace; }
+    article p { max-width:70ch; color:#e2e8f0; margin:0 0 1rem; font-size:1.02rem; }
+    code { background:var(--surface2); border:1px solid var(--border); padding:0.1rem 0.35rem; border-radius:5px; font-size:0.9em; }
+    footer { margin-top:3rem; border-top:1px solid var(--border); padding-top:1.1rem; color:var(--muted); font-size:0.84rem; display:flex; flex-wrap:wrap; justify-content:space-between; gap:0.75rem; }
+  </style>
+
+</head>
+<body>
+  <div class="wrap">
+    <nav class="topbar" aria-label="Primary">
+      <a class="brand" href="https://oathanrex.github.io/">Oathan Rex</a>
+      <div class="nav">
+        <a href="https://oathanrex.github.io/">Home</a>
+        <a href="https://oathanrex.github.io/projects.html">All Tools Directory</a>
+        <a href="https://oathanrex.github.io/guides/">Guides</a>
+        <a href="https://github.com/oathanrex">GitHub</a>
+      </div>
+    </nav>
+    <article>
+      <h1>JavaScript Packing vs Deobfuscation Explained</h1>
+      <p>Old bookmarklets often ship inside cryptic <code>eval(function(p,a,c,k,e,d)...)</code> blocks that look intimidating at first glance. Honestly, packing scripts today mostly matters during legacy maintenance and security reviews since gzip already shrinks plain text on modern servers.</p>
+      <h2>How Dean Edwards Packing Compresses Code</h2>
+      <p>Classic JS packing works in two stages. First, the compressor strips comments and collapses whitespace while tightening local parameters. Then Base62 dictionary encoding moves recurring words into a pipe-delimited list. Short keys replace them everywhere else.</p>
+      <p>At runtime, a small loader rebuilds the source inside <code>eval</code>. I&#x27;d say it&#x27;s still worth testing on small snippets. Run sample code through <a href="https://oathanrex.github.io/jsPacker/">JS Packer</a> locally without installing old dependencies. Keep the readable source tracked in git though.</p>
+      <h2>Reversing Packed Scripts Safely</h2>
+      <p>Random <code>eval</code> wrappers show up in vendor widgets all the time. Don&#x27;t run unfamiliar payloads in your main runtime. Unpackers inspect signatures like Dean Edwards dictionaries, <code>_0x</code> string arrays, JSFuck chains, and Unicode escapes statically. Regex find-and-replace rules break fast on nested quotes or shadowed scope names, though.</p>
+      <p>An AST parser avoids that trap completely. It breaks source text into syntax nodes, resolves constant arithmetic like masked array offsets, converts bracket property strings back to dot notation, and reveals dead control-flow branches cleanly. Paste opaque blocks into <a href="https://oathanrex.github.io/jsUnpacker/">JSUnpacker Studio</a> so everything runs inside your local browser tab with no code uploaded anywhere. Side-by-side diff output lets you inspect each cleanup pass step by step before copying the readable script out. Keeping packing and unpacking tools separate prevents clutter too.</p>
+      <h2>Grabbing Clean Upstream Releases From GitHub</h2>
+      <p>Hunting down third-party tools often pushes developers toward shady mirror sites. Official GitHub release pages dump 15 <code>.tar.gz</code>, <code>.dmg</code>, and <code>.AppImage</code> builds into one flat table. People guess wrong fast. Open <a href="https://oathanrex.github.io/gitget/">GitGet</a> instead. My guess is that half of bad binary downloads come from picking the wrong CPU architecture in a hurry. GitGet reads your OS automatically, matches the right installer, and lets you verify published SHA-256 checksums upfront. Matching hashes first beats debugging corrupt builds later.</p>
+    </article>
+    <footer>
+      <span>More guides: <a href="https://oathanrex.github.io/guides/">Developer Notes &amp; Guides</a></span>
+      <span><a href="https://oathanrex.github.io/projects.html">Browse all browser utilities</a></span>
+    </footer>
+  </div>
+</body>
+</html>

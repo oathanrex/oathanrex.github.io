@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Engineering Notes &amp; Browser Utility Guides | Oathan Rex</title>
+  <meta name="description" content="Practical developer guides on client-side browser utilities, OKLCH and RGBA CSS workflows, and JavaScript packing vs AST deobfuscation." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://oathanrex.github.io/guides/" />
+
+  <style>
+    :root { --bg:#08090d; --surface:#11131b; --surface2:#171b26; --border:#252b3b; --fg:#f8fafc; --muted:#94a3b8; --accent:#10b981; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--fg); line-height:1.68; }
+    a { color:#34d399; text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .wrap { max-width:960px; margin:0 auto; padding:1.5rem 1rem 3.5rem; }
+    .topbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; padding-bottom:1rem; border-bottom:1px solid var(--border); }
+    .brand { font-weight:700; color:var(--fg); font-size:0.98rem; }
+    .nav { display:flex; flex-wrap:wrap; gap:0.85rem; font-size:0.88rem; }
+    h1 { margin:1.6rem 0 0.7rem; font-size:clamp(1.65rem,3.5vw,2.35rem); line-height:1.2; }
+    h2 { margin:2rem 0 0.75rem; font-size:1.3rem; color:var(--fg); }
+    .lead { color:var(--muted); max-width:68ch; margin:0 0 1.4rem; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:1rem; margin-top:1rem; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:1.1rem; display:flex; flex-direction:column; justify-content:space-between; gap:0.65rem; }
+    .card h3 { margin:0; font-size:1.02rem; }
+    .card p { margin:0; font-size:0.88rem; color:var(--muted); }
+    .meta { display:flex; flex-wrap:wrap; gap:0.75rem; font-size:0.82rem; font-family:ui-monospace,monospace; }
+    article p { max-width:70ch; color:#e2e8f0; margin:0 0 1rem; font-size:1.02rem; }
+    code { background:var(--surface2); border:1px solid var(--border); padding:0.1rem 0.35rem; border-radius:5px; font-size:0.9em; }
+    footer { margin-top:3rem; border-top:1px solid var(--border); padding-top:1.1rem; color:var(--muted); font-size:0.84rem; display:flex; flex-wrap:wrap; justify-content:space-between; gap:0.75rem; }
+  </style>
+
+</head>
+<body>
+  <div class="wrap">
+    <nav class="topbar" aria-label="Primary">
+      <a class="brand" href="https://oathanrex.github.io/">Oathan Rex</a>
+      <div class="nav">
+        <a href="https://oathanrex.github.io/">Home</a>
+        <a href="https://oathanrex.github.io/projects.html">All Tools Directory</a>
+        <a href="https://github.com/oathanrex">GitHub</a>
+      </div>
+    </nav>
+    <h1>Engineering Notes &amp; Guides</h1>
+    <p class="lead">Practical notes covering how browser-native utilities handle color math, image processing, and JavaScript analysis locally.</p>
+    <div class="grid">
+      <div class="card">
+        <h3><a href="./client-side-browser-utilities.html">Why Client-Side Browser Utilities Beat Upload Tools</a></h3>
+        <p>How Canvas, WebCrypto, and local memory tools convert files, straighten pages, and decode Base64 without server uploads.</p>
+        <div class="meta"><a href="./client-side-browser-utilities.html">Read guide</a></div>
+      </div>
+      <div class="card">
+        <h3><a href="./oklch-and-hex-rgba-color-workflow.html">Working With OKLCH, HEX, and RGBA in CSS Systems</a></h3>
+        <p>Why sRGB hex gradients look muddy, how bidirectional HEX and RGBA opacity math works, and how OKLCH tokens stay even across hues.</p>
+        <div class="meta"><a href="./oklch-and-hex-rgba-color-workflow.html">Read guide</a></div>
+      </div>
+      <div class="card">
+        <h3><a href="./javascript-packing-vs-deobfuscation.html">JavaScript Packing vs Deobfuscation Explained</a></h3>
+        <p>Understand Dean Edwards Base62 JS compression versus safe AST-based script unpacking and checksum-verified GitHub downloads.</p>
+        <div class="meta"><a href="./javascript-packing-vs-deobfuscation.html">Read guide</a></div>
+      </div>
+    </div>
+    <footer>
+      <span>Oathan Rex Open-Source Suite</span>
+      <a href="https://oathanrex.github.io/projects.html">View Complete Tools Directory</a>
+    </footer>
+  </div>
+</body>
+</html>

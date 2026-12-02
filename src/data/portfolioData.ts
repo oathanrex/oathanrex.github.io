@@ -259,7 +259,7 @@ export const FALLBACK_PROFILE: GitHubProfile = {
   blog: 'https://perspectivefix.app',
   followers: 9,
   following: 2,
-  public_repos: 95,
+  public_repos: 99,
   html_url: 'https://github.com/oathanrex',
   email: 'oathanrex@gmail.com',
 };

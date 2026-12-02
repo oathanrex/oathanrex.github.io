@@ -53,19 +53,52 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Oathan Rex",
-        "alternateName": ["oathanrex", "OathanRex"],
-        "image": "https://oathanrex.github.io/oathanrex-logo.png",
-        "url": "https://oathanrex.github.io/",
-        "mainEntityOfPage": "https://oathanrex.github.io/",
-        "jobTitle": "Full Stack Developer, Creator & Open-Source Engineer",
-        "email": "mailto:oathanrex@gmail.com",
-        "sameAs": [
-          "https://github.com/oathanrex",
-          "https://codepen.io/OathanRex",
-          "https://buymeacoffee.com/oathanrex",
-          "https://perspectivefix.app"
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://oathanrex.github.io/#website",
+            "name": "Oathan Rex — Open-Source & Browser Utilities Hub",
+            "url": "https://oathanrex.github.io/",
+            "author": { "@id": "https://oathanrex.github.io/#person" }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://oathanrex.github.io/#person",
+            "name": "Oathan Rex",
+            "alternateName": ["oathanrex", "OathanRex"],
+            "image": "https://oathanrex.github.io/oathanrex-logo.png",
+            "url": "https://oathanrex.github.io/",
+            "mainEntityOfPage": "https://oathanrex.github.io/",
+            "jobTitle": "Full Stack Developer, Creator & Open-Source Engineer",
+            "email": "mailto:oathanrex@gmail.com",
+            "sameAs": [
+              "https://github.com/oathanrex",
+              "https://codepen.io/OathanRex",
+              "https://buymeacoffee.com/oathanrex",
+              "https://perspectivefix.app"
+            ]
+          },
+          {
+            "@type": "CollectionPage",
+            "@id": "https://oathanrex.github.io/#collection",
+            "name": "Oathan Rex Privacy-First Browser Utilities Suite",
+            "url": "https://oathanrex.github.io/",
+            "mainEntity": {
+              "@type": "ItemList",
+              "itemListElement": [
+                { "@type": "ListItem", "position": 1, "name": "PerspectiveFix", "url": "https://perspectivefix.app/" },
+                { "@type": "ListItem", "position": 2, "name": "Base64 Tools Studio", "url": "https://oathanrex.github.io/base64-tools/" },
+                { "@type": "ListItem", "position": 3, "name": "HEX to RGBA Converter", "url": "https://oathanrex.github.io/hex2rgba/" },
+                { "@type": "ListItem", "position": 4, "name": "Chromatic Laboratory", "url": "https://oathanrex.github.io/chromatic-laboratory/" },
+                { "@type": "ListItem", "position": 5, "name": "Pro Color Extractor", "url": "https://oathanrex.github.io/pro-color-extractor/" },
+                { "@type": "ListItem", "position": 6, "name": "CSS Studio Pro", "url": "https://oathanrex.github.io/css-studio-pro/" },
+                { "@type": "ListItem", "position": 7, "name": "GitGet", "url": "https://oathanrex.github.io/gitget/" },
+                { "@type": "ListItem", "position": 8, "name": "JSUnpacker Studio", "url": "https://oathanrex.github.io/jsUnpacker/" },
+                { "@type": "ListItem", "position": 9, "name": "Image Merger Pro", "url": "https://oathanrex.github.io/image-merger-pro/" },
+                { "@type": "ListItem", "position": 10, "name": "Image Converter Pro", "url": "https://oathanrex.github.io/image-converter-pro/" }
+              ]
+            }
+          }
         ]
       }
     </script>
@@ -84,6 +117,31 @@
   </head>
   <body class="bg-[var(--brand-bg)] text-[var(--brand-fg)] antialiased">
     <div id="root"></div>
+    <noscript>
+      <main style="max-width:960px;margin:2rem auto;padding:1.5rem;font-family:system-ui,sans-serif;line-height:1.6">
+        <h1>Oathan Rex (oathanrex) — Privacy-First Browser Utilities &amp; Open-Source Software</h1>
+        <p>Full-stack developer portfolio featuring 99 open-source GitHub repositories and client-side browser utilities running with zero server uploads.</p>
+        <h2>Direct Tools &amp; Engineering Guides</h2>
+        <ul>
+          <li><a href="https://oathanrex.github.io/projects.html">Complete Developer Tools &amp; Repository Directory</a></li>
+          <li><a href="https://oathanrex.github.io/guides/">Engineering Notes &amp; Workflow Guides</a></li>
+          <li><a href="https://perspectivefix.app/">PerspectiveFix — Straighten Documents &amp; Photos Locally</a></li>
+          <li><a href="https://oathanrex.github.io/base64-tools/">Base64 Tools Studio (38+ Encoders &amp; Decoders)</a></li>
+          <li><a href="https://oathanrex.github.io/hex2rgba/">HEX to RGBA &amp; RGBA to HEX Converter</a></li>
+          <li><a href="https://oathanrex.github.io/chromatic-laboratory/">Chromatic Laboratory — OKLCH Color System Generator</a></li>
+          <li><a href="https://oathanrex.github.io/pro-color-extractor/">Pro Color Extractor — Image Palette &amp; Eyedropper</a></li>
+          <li><a href="https://oathanrex.github.io/css-studio-pro/">CSS Studio Pro — Color Wheel &amp; Gradient Workstation</a></li>
+          <li><a href="https://oathanrex.github.io/gitget/">GitGet — Smart GitHub Release Installer Finder</a></li>
+          <li><a href="https://oathanrex.github.io/jsUnpacker/">JSUnpacker Studio — JavaScript Deobfuscator</a></li>
+          <li><a href="https://oathanrex.github.io/jsPacker/">JS Packer — Dean Edwards JavaScript Compressor</a></li>
+          <li><a href="https://oathanrex.github.io/image-merger-pro/">Image Merger Pro — Photo Stitcher &amp; Collage Studio</a></li>
+          <li><a href="https://oathanrex.github.io/image-converter-pro/">Image Converter Pro — Private Browser Format Converter</a></li>
+          <li><a href="https://oathanrex.github.io/doc-scan/">DocScan — Canny Edge Browser Scanner to PDF</a></li>
+          <li><a href="https://oathanrex.github.io/markdown-editor/">Offline PWA Markdown Editor</a></li>
+          <li><a href="https://oathanrex.github.io/VoiceScribe/">VoiceScribe — Multilingual Speech-to-Text Studio</a></li>
+        </ul>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

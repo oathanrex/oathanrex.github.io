@@ -312,11 +312,27 @@ export function ProjectsExplorer({
               Search and filter all {stats.totalRepos} repositories
             </h2>
           </div>
-          <p className="max-w-md text-sm leading-relaxed text-[var(--brand-muted)]">
-            {excludeFlagships
-              ? 'Showing the open-source catalog excluding the 4 flagships above. Search or switch tabs to include every repo.'
-              : 'Filtering across every indexed GitHub repository.'}
-          </p>
+          <div className="max-w-md space-y-2 text-sm leading-relaxed text-[var(--brand-muted)]">
+            <p>
+              {excludeFlagships
+                ? 'Showing the open-source catalog excluding the 4 flagships above. Search or switch tabs to include every repo.'
+                : 'Filtering across every indexed GitHub repository.'}
+            </p>
+            <div className="flex flex-wrap gap-3 text-xs font-medium">
+              <a
+                href="./projects.html"
+                className="text-[var(--brand-accent-ink)] underline-offset-4 hover:underline"
+              >
+                Full Tools Directory &rarr;
+              </a>
+              <a
+                href="./guides/"
+                className="text-[var(--brand-accent-ink)] underline-offset-4 hover:underline"
+              >
+                Engineering Guides &rarr;
+              </a>
+            </div>
+          </div>
         </div>
 
         {languages.length > 0 && (
